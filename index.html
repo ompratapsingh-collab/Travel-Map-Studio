@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Map Studio · 9:16 Reel Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== LEFT STUDIO INSPECTOR ==================== -->
+    <aside class="sidebar">
+      <!-- Brand Header -->
+      <header class="brand-bar">
+        <div class="brand-left">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#031323" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17c3.5-5 7-7.5 11-7.5 2.5 0 4.5 1 7 3.5"/>
+              <circle cx="4" cy="17" r="2.2" fill="#031323"/>
+              <path d="M18 5l3 3-3 3"/>
+              <path d="M12 8h9"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Travel Map Studio</div>
+            <div class="brand-sub">9:16 Cinematic Reel Creator</div>
+          </div>
+        </div>
+        <div class="brand-actions">
+          <button id="saveProjectBtn" class="btn btn-icon" title="Save Project JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          </button>
+          <button id="loadProjectBtn" class="btn btn-icon" title="Load Project JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </button>
+          <input id="projectFileInput" type="file" accept=".json" class="hidden" />
+        </div>
+      </header>
+
+      <!-- 4 Studio Tabs -->
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="data" role="tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Data</span>
+        </button>
+        <button class="tab-btn" data-tab="style" role="tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Map &amp; Look</span>
+        </button>
+        <button class="tab-btn" data-tab="pins" role="tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Pins <span id="labelCountBadge" class="tab-badge">0</span></span>
+        </button>
+        <button class="tab-btn" data-tab="trips" role="tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Trips <span id="tripCountLabel" class="tab-badge">0</span></span>
+        </button>
+      </nav>
+
+      <!-- Scrollable Tab Body -->
+      <div class="sidebar-content">
+        <!-- ========== TAB 1: DATA & TIMELINE IMPORT ========== -->
+        <div id="pane-data" class="tab-pane active">
+          <div>
+            <div class="sec-head">
+              <span class="sec-title">Import Travel History</span>
+              <span id="dataSourceBadge" class="pill-chip" style="cursor:default;">Demo: India 2026</span>
+            </div>
+
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload travel data files">
+              <div class="dropzone-title">Drop Timeline / GPS files or Click to Browse</div>
+              <div class="dropzone-sub">100% local in your browser — your location data never leaves your device.</div>
+              <div class="format-tags">
+                <span class="format-tag">Timeline.json</span>
+                <span class="format-tag">Records.json</span>
+                <span class="format-tag">GPX</span>
+                <span class="format-tag">KML</span>
+                <span class="format-tag">GeoJSON</span>
+              </div>
+              <input id="fileInput" type="file" multiple accept=".json,.gpx,.kml,.geojson" class="hidden" />
+            </div>
+
+            <div id="parserStatus" class="banner banner-info" style="margin-top:8px;"></div>
+          </div>
+
+          <!-- Sample Datasets -->
+          <div>
+            <div class="sec-head">
+              <span class="sec-title">Sample Demo Datasets</span>
+            </div>
+            <div class="grid-2">
+              <button id="demoIndiaBtn" type="button" class="btn btn-sm btn-accent-soft">India Highlights Demo</button>
+              <button id="demoWorldBtn" type="button" class="btn btn-sm">Global Flights Demo</button>
+            </div>
+          </div>
+
+          <!-- Live Stats -->
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div id="statTrips" class="stat-num">0</div>
+              <div class="stat-lbl">Trips</div>
+            </div>
+            <div class="stat-box">
+              <div id="statDist" class="stat-num">0 km</div>
+              <div class="stat-lbl">Distance</div>
+            </div>
+            <div class="stat-box">
+              <div id="statCities" class="stat-num">0</div>
+              <div class="stat-lbl">Stops</div>
+            </div>
+          </div>
+
+          <!-- Year & Grouping Filters -->
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="sec-title">Timeline Filtering &amp; Grouping</div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="yearSelect">Year</label>
+                <select id="yearSelect"></select>
+              </div>
+              <div>
+                <label class="field-label" for="unitSelect">Distance Unit</label>
+                <select id="unitSelect">
+                  <option value="km" selected>Kilometers (km)</option>
+                  <option value="mi">Miles (mi)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <div class="field-label">
+                <span>Min Trip Distance</span>
+                <span id="minDistVal" class="field-val">15 km</span>
+              </div>
+              <input id="minDistSlider" type="range" min="0" max="100" step="1" value="15" />
+            </div>
+            <div>
+              <div class="field-label">
+                <span>Merge Gap Between Legs</span>
+                <span id="gapHoursVal" class="field-val">2.5 hrs</span>
+              </div>
+              <input id="gapHoursSlider" type="range" min="0.5" max="48" step="0.5" value="2.5" />
+            </div>
+          </div>
+
+          <!-- Quick Add Custom Route -->
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="sec-head" style="margin-bottom:0;">
+              <span class="sec-title">Add Custom Route</span>
+              <span style="font-size:10px;color:var(--text-muted);">No file needed</span>
+            </div>
+            <div class="grid-2">
+              <input id="customFrom" type="text" list="cityDatalist" placeholder="From (e.g. New Delhi)" />
+              <input id="customTo" type="text" list="cityDatalist" placeholder="To (e.g. Goa)" />
+            </div>
+            <div class="grid-2">
+              <select id="customMode">
+                <option value="FLYING">✈ Flight (3D Arc)</option>
+                <option value="IN_TRAIN">🚆 Train</option>
+                <option value="IN_PASSENGER_VEHICLE" selected>🚗 Road Trip</option>
+                <option value="IN_FERRY">⛴ Ferry / Sea</option>
+              </select>
+              <input id="customDate" type="date" value="2026-10-15" />
+            </div>
+            <button id="addCustomRouteBtn" type="button" class="btn btn-sm btn-accent-soft">+ Add Route to Timeline</button>
+            <datalist id="cityDatalist"></datalist>
+          </div>
+        </div>
+
+        <!-- ========== TAB 2: MAP, MOTION & HUD STYLE ========== -->
+        <div id="pane-style" class="tab-pane">
+          <div id="corsModeBadge" class="banner banner-warn">
+            Google tiles are preview-only (CORS). Export automatically switches to Export-Safe Esri Satellite HD.
+          </div>
+
+          <!-- Map Theme & Camera -->
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="sec-title">Map &amp; Camera</div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="mapStyleSelect">Map Theme</label>
+                <select id="mapStyleSelect">
+                  <option value="satHybrid" selected>Satellite Hybrid (HD)</option>
+                  <option value="satClean">Satellite Clean (HD)</option>
+                  <option value="dark">Dark Neon (CARTO)</option>
+                  <option value="darkMinimal">Dark Minimal (No Labels)</option>
+                  <option value="voyager">Modern Voyager</option>
+                  <option value="topo">Terrain Relief (Esri)</option>
+                  <option value="osm">OpenStreetMap</option>
+                  <option value="googleSat">Google Satellite (Preview)</option>
+                  <option value="googleHybrid">Google Hybrid (Preview)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="cameraModeSelect">Camera Mode</label>
+                <select id="cameraModeSelect">
+                  <option value="follow" selected>Follow + Grand Reveal</option>
+                  <option value="tripFrame">Trip-by-Trip + Reveal</option>
+                  <option value="overview">Full Overview (Ken Burns)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <div class="field-label">
+                <span>Map Contrast Dimming</span>
+                <span id="mapDimVal" class="field-val">26%</span>
+              </div>
+              <input id="mapDimSlider" type="range" min="0" max="65" step="1" value="26" />
+            </div>
+          </div>
+
+          <!-- Color Palettes -->
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="sec-title">Route Color Palette</div>
+            <div class="palette-row" id="paletteRow">
+              <button type="button" class="palette-btn active" data-palette="neon">
+                <div class="palette-dots"><span style="background:#38bdf8"></span><span style="background:#f472b6"></span><span style="background:#34d399"></span><span style="background:#fbbf24"></span></div>
+                <span class="palette-name">Neon Cyber</span>
+              </button>
+              <button type="button" class="palette-btn" data-palette="sunset">
+                <div class="palette-dots"><span style="background:#fb7185"></span><span style="background:#fb923c"></span><span style="background:#facc15"></span><span style="background:#c084fc"></span></div>
+                <span class="palette-name">Sunset Gold</span>
+              </button>
+              <button type="button" class="palette-btn" data-palette="aurora">
+                <div class="palette-dots"><span style="background:#2dd4bf"></span><span style="background:#38bdf8"></span><span style="background:#818cf8"></span><span style="background:#a3e635"></span></div>
+                <span class="palette-name">Aurora</span>
+              </button>
+              <button type="button" class="palette-btn" data-palette="mode">
+                <div class="palette-dots"><span style="background:#38bdf8"></span><span style="background:#fbbf24"></span><span style="background:#34d399"></span><span style="background:#f472b6"></span></div>
+                <span class="palette-name">By Mode</span>
+              </button>
+              <button type="button" class="palette-btn" data-palette="minimal">
+                <div class="palette-dots"><span style="background:#ffffff"></span><span style="background:#bae6fd"></span><span style="background:#e2e8f0"></span><span style="background:#7dd3fc"></span></div>
+                <span class="palette-name">Ice White</span>
+              </button>
+              <button type="button" class="palette-btn" data-palette="ember">
+                <div class="palette-dots"><span style="background:#ef4444"></span><span style="background:#f97316"></span><span style="background:#fde047"></span><span style="background:#fb7185"></span></div>
+                <span class="palette-name">Solar Flare</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Animation & Route Styling -->
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="sec-title">Timing &amp; Route Rendering</div>
+            <div>
+              <div class="field-label">
+                <span>Reel Duration (0.5× Smooth Default)</span>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <button type="button" class="pill-chip dur-preset" data-dur="30">30s</button>
+                  <button type="button" class="pill-chip dur-preset active" data-dur="52">52s</button>
+                  <button type="button" class="pill-chip dur-preset" data-dur="75">75s</button>
+                  <button type="button" class="pill-chip dur-preset" data-dur="90">90s</button>
+                  <span id="durationVal" class="field-val" style="margin-left:4px;">52s</span>
+                </div>
+              </div>
+              <input id="durationSlider" type="range" min="15" max="120" step="1" value="52" />
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <div class="field-label">
+                  <span>Line Width</span>
+                  <span id="lineWidthVal" class="field-val">4.5px</span>
+                </div>
+                <input id="lineWidthSlider" type="range" min="2" max="10" step="0.5" value="4.5" />
+              </div>
+              <div>
+                <label class="field-label" for="markerStyleSelect">Leading Marker</label>
+                <select id="markerStyleSelect">
+                  <option value="vehicle" selected>Smart Vehicle Icon</option>
+                  <option value="comet">Glowing Comet</option>
+                  <option value="pulse">Pulse Dot</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <label class="toggle-row">
+                <span>Neon Glow</span>
+                <span class="switch"><input id="glowToggle" type="checkbox" checked /><span class="switch-track"></span></span>
+              </label>
+              <label class="toggle-row">
+                <span>Dim Past Trips</span>
+                <span class="switch"><input id="dimToggle" type="checkbox" checked /><span class="switch-track"></span></span>
+              </label>
+            </div>
+            <div class="grid-2">
+              <label class="toggle-row">
+                <span>3D Flight Arcs</span>
+                <span class="switch"><input id="flightArcToggle" type="checkbox" checked /><span class="switch-track"></span></span>
+              </label>
+              <label class="toggle-row">
+                <span>Smart Pacing</span>
+                <span class="switch"><input id="smartPacingToggle" type="checkbox" checked /><span class="switch-track"></span></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- HUD & Reel Typography -->
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="sec-title">Reel HUD &amp; Export Settings</div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="hudStyleSelect">HUD Template</label>
+                <select id="hudStyleSelect">
+                  <option value="glass" selected>Cinematic Glass</option>
+                  <option value="minimal">Minimal Clean</option>
+                  <option value="editorial">Editorial Bold</option>
+                  <option value="none">None (Clean Map)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="resSelect">Export Resolution</label>
+                <select id="resSelect">
+                  <option value="1080" selected>1080 × 1920 (Full HD)</option>
+                  <option value="1440">1440 × 2560 (2K QHD)</option>
+                  <option value="720">720 × 1280 (HD · Fast)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="fpsSelect">Export Frame Rate</label>
+                <select id="fpsSelect">
+                  <option value="60" selected>60 fps (Ultra Smooth)</option>
+                  <option value="30">30 fps (Standard)</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:flex-end;">
+                <div style="width:100%;font-size:10.5px;color:var(--text-secondary);background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.22);border-radius:9px;padding:7px 9px;line-height:1.3;">
+                  <strong style="color:#7dd3fc;">Hi-Res Tiles + 24 Mbps</strong><br />Broadcast quality MP4/WebM
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="titleInput">Main Title</label>
+                <input id="titleInput" type="text" value="2026 IN MOTION" maxlength="32" />
+              </div>
+              <div>
+                <label class="field-label" for="subtitleInput">Subtitle / Handle</label>
+                <input id="subtitleInput" type="text" value="YEAR IN TRAVEL" maxlength="32" placeholder="@handle or subtitle" />
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <span>Grand Reveal Summary Card</span>
+              <span class="switch"><input id="revealCardToggle" type="checkbox" checked /><span class="switch-track"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- ========== TAB 3: DESTINATION PINS & LABELS ========== -->
+        <div id="pane-pins" class="tab-pane">
+          <div class="sec-head" style="margin-bottom:0;">
+            <span class="sec-title">Destination Labels</span>
+            <div style="display:flex;gap:6px;">
+              <button id="autoDetectPinsBtn" type="button" class="btn btn-sm" title="Re-detect hubs from active trips">Auto-Detect</button>
+              <button id="addPinModeBtn" type="button" class="btn btn-sm btn-accent-soft">+ Add Pin</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <label class="toggle-row">
+              <span>Show Labels</span>
+              <span class="switch"><input id="showLabelsToggle" type="checkbox" checked /><span class="switch-track"></span></span>
+            </label>
+            <div class="card" style="padding:7px 10px;">
+              <div class="field-label" style="margin-bottom:3px;">
+                <span>Size</span>
+                <span id="labelSizeVal" class="field-val">1.00x</span>
+              </div>
+              <input id="labelSizeSlider" type="range" min="0.7" max="1.45" step="0.05" value="1.0" />
+            </div>
+          </div>
+
+          <!-- Manual Pin Creator Panel -->
+          <div id="addPinPanel" class="card hidden" style="border-color:rgba(56,189,248,0.45);display:flex;flex-direction:column;gap:8px;">
+            <div class="sec-head" style="margin-bottom:0;">
+              <span style="font-size:11px;font-weight:600;color:#7dd3fc;">Click map preview to pick spot, or type below:</span>
+              <button id="closeAddPinBtn" type="button" class="btn btn-sm" style="padding:2px 7px;">&times;</button>
+            </div>
+            <input id="newPinName" type="text" list="cityDatalist" placeholder="City / Place name" />
+            <div class="grid-3">
+              <input id="newPinLat" type="number" step="0.0001" placeholder="Lat" />
+              <input id="newPinLng" type="number" step="0.0001" placeholder="Lng" />
+              <button id="saveNewPinBtn" type="button" class="btn btn-sm btn-primary">Add Pin</button>
+            </div>
+          </div>
+
+          <div id="destinationList" class="item-list"></div>
+        </div>
+
+        <!-- ========== TAB 4: TRIP LIST ========== -->
+        <div id="pane-trips" class="tab-pane">
+          <div class="sec-head" style="margin-bottom:0;">
+            <span class="sec-title">Journey Segments</span>
+            <div style="display:flex;gap:5px;">
+              <button id="enableAllTripsBtn" type="button" class="pill-chip">All</button>
+              <button id="disableAllTripsBtn" type="button" class="pill-chip">None</button>
+              <button id="recolorTripsBtn" type="button" class="pill-chip">Recolor</button>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:-6px;">
+            Click any trip's Jump button to preview it, or edit its label, color &amp; transport mode.
+          </div>
+          <div id="tripList" class="item-list"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Export Actions -->
+      <footer class="sidebar-footer">
+        <button id="snapshotBtn" type="button" class="btn" title="Save current frame as PNG">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>PNG</span>
+        </button>
+        <button id="exportBtn" type="button" class="btn btn-primary" style="flex:1;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
+          <span id="exportBtnLabel">Export 1080p Video</span>
+        </button>
+      </footer>
+    </aside>
+
+    <!-- ==================== RIGHT LIVE 9:16 STAGE ==================== -->
+    <main class="stage-area">
+      <!-- Top Preview Controls -->
+      <div class="stage-topbar">
+        <div class="stage-pill-group">
+          <div class="status-pill">
+            <span id="liveDot" class="status-dot"></span>
+            <span id="liveStatusText">Playing · 1080p Full HD</span>
+          </div>
+          <div id="tileLoadPill" class="status-pill hidden">
+            <span>Loading tiles...</span>
+          </div>
+        </div>
+
+        <div class="stage-pill-group">
+          <button id="safeZoneBtn" type="button" class="btn btn-sm" title="Toggle Reels/TikTok/Shorts safe-zone guide (S)">
+            Safe Zones
+          </button>
+          <button id="speedBtn" type="button" class="btn btn-sm" title="Preview &amp; export playback speed">
+            1.0×
+          </button>
+          <button id="shortcutsBtn" type="button" class="btn btn-sm" title="Keyboard shortcuts">
+            ?
+          </button>
+        </div>
+      </div>
+
+      <!-- Centered 9:16 Phone Canvas Stage -->
+      <div class="canvas-stage-wrap">
+        <div class="phone-frame">
+          <div class="canvas-container">
+            <canvas id="reelCanvas" width="1080" height="1920"></canvas>
+            <div id="pinBanner" class="pin-banner">Pin Mode · Click anywhere on the map</div>
+            <div id="safeZoneOverlay" class="safe-zone-overlay">
+              <div class="sz-top">Reels / Shorts Top UI</div>
+              <div class="sz-right">Buttons</div>
+              <div class="sz-bottom">Caption &amp; Audio Bar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Transport Scrubber -->
+      <div class="transport-bar">
+        <button id="restartBtn" type="button" class="btn btn-icon" title="Restart (R)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        </button>
+        <button id="playPauseBtn" type="button" class="btn btn-primary btn-icon" title="Play / Pause (Space)" style="width:34px;height:34px;border-radius:10px;">
+          <svg id="pauseIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg id="playIcon" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+
+        <div class="scrubber-wrap">
+          <div class="scrubber-track-box">
+            <div id="tripTicks" class="trip-ticks"></div>
+            <input id="scrubber" type="range" min="0" max="1000" value="0" aria-label="Timeline scrubber" />
+          </div>
+        </div>
+
+        <div id="timecode" class="timecode">00.0s / 52.0s</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Export Progress Modal -->
+  <div id="exportModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:700;" id="exportModalTitle">Rendering 9:16 Reel</div>
+        <span id="exportPct" style="font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--accent);">0%</span>
+      </div>
+      <p id="exportModalSub" style="font-size:12px;color:var(--text-secondary);margin-top:6px;line-height:1.45;">
+        Pre-warming high-resolution map tiles for crisp, flicker-free frames...
+      </p>
+      <div class="progress-bar-bg">
+        <div id="exportProgressFill" class="progress-bar-fill"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+        <span id="exportCodecBadge" style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);">1080×1920 · 60fps</span>
+        <button id="cancelExportBtn" type="button" class="btn btn-sm btn-danger-soft">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Application Scripts (works over both file:// and GitHub Pages with zero build step) -->
+  <script src="js/config.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/tiles.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Personal location & timeline exports (NEVER commit!)
+Timeline.json
+improved_timeline.json
+Records.json
+Semantic*.json
+travel-map-project-*.json
+*.gpx
+*.kml
+*.geojson
+
+# Exported media
+*.mp4
+*.webm
+*.mov
+*.png
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
