@@ -6,7 +6,7 @@
 (() => {
   'use strict';
   const TMS = (window.TMS = window.TMS || {});
-  const { REVEAL_START, PALETTES, MODE_COLORS, MAP_STYLES, MONTHS, KNOWN_CITIES, buildIndiaDemoTimeline, buildWorldDemoTimeline } = TMS.config;
+  const { CREATOR, REVEAL_START, PALETTES, MODE_COLORS, MAP_STYLES, MONTHS, KNOWN_CITIES, buildIndiaDemoTimeline, buildWorldDemoTimeline } = TMS.config;
   const { clamp, lerp, easeInOutSine, haversineKm, latLngToWorld, screenToLatLng, interpolateGreatCircle, simplifyPoints, computeCameraForPoints, findKnownCityName, findCityByName } = TMS.geo;
   const { parseLatLngString, normalizeActivityType, parseGoogleTimelineJSON, parseGPXOrKML } = TMS.parser;
   const { drawSlippyMap, getPendingTileCount } = TMS.tiles;
@@ -386,7 +386,7 @@
       const row = document.createElement('div');
       row.className = 'dest-row';
       row.innerHTML = `
-        <input type="checkbox" ${dest.enabled ? 'checked' : ''} class="dest-toggle" data-id="${dest.id}" style="accent-color:#38bdf8;cursor:pointer;" />
+        <input type="checkbox" ${dest.enabled ? 'checked' : ''} class="dest-toggle row-checkbox" data-id="${dest.id}" />
         <input type="color" value="${dest.color}" class="color-swatch dest-color" data-id="${dest.id}" title="Pin color" />
         <input type="text" value="${escapeHtml(dest.name)}" class="trip-name-input dest-name" data-id="${dest.id}" />
         <span style="font-family:var(--font-mono);font-size:9.5px;color:var(--text-muted);">${dest.manual ? 'PIN' : 'AUTO'}</span>
@@ -448,7 +448,7 @@
       row.className = `trip-row${trip.enabled ? '' : ' is-disabled'}`;
       row.dataset.tripId = trip.id;
       row.innerHTML = `
-        <input type="checkbox" ${trip.enabled ? 'checked' : ''} class="trip-toggle" data-id="${trip.id}" style="accent-color:#38bdf8;cursor:pointer;" />
+        <input type="checkbox" ${trip.enabled ? 'checked' : ''} class="trip-toggle row-checkbox" data-id="${trip.id}" />
         <input type="color" value="${trip.color}" class="color-swatch trip-color" data-id="${trip.id}" title="Route color" />
         <div class="trip-meta">
           <input type="text" value="${escapeHtml(trip.name)}" class="trip-name-input trip-name" data-id="${trip.id}" />
@@ -1176,6 +1176,51 @@
       setToast
     });
   });
+
+  // Welcome / Developer Credit Modal
+  const WELCOME_STORAGE_KEY = 'tms_hide_welcome_v1';
+  const welcomeModal = document.getElementById('welcomeModal');
+  const dontShowWelcome = document.getElementById('dontShowWelcome');
+
+  if (CREATOR) {
+    const liEl = document.getElementById('welcomeLinkedinLink');
+    const ghEl = document.getElementById('welcomeGithubLink');
+    if (liEl && CREATOR.linkedinUrl) liEl.href = CREATOR.linkedinUrl;
+    if (ghEl && CREATOR.githubUrl) ghEl.href = CREATOR.githubUrl;
+  }
+
+  function closeWelcomeModal() {
+    welcomeModal.classList.remove('show');
+    try {
+      if (dontShowWelcome.checked) {
+        localStorage.setItem(WELCOME_STORAGE_KEY, '1');
+      } else {
+        localStorage.removeItem(WELCOME_STORAGE_KEY);
+      }
+    } catch (_) {
+      // Ignore storage restrictions
+    }
+  }
+
+  document.getElementById('startStudioBtn').addEventListener('click', closeWelcomeModal);
+  document.getElementById('closeWelcomeX').addEventListener('click', closeWelcomeModal);
+  welcomeModal.addEventListener('click', (e) => {
+    if (e.target === welcomeModal) closeWelcomeModal();
+  });
+  document.getElementById('aboutBtn').addEventListener('click', () => {
+    welcomeModal.classList.add('show');
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && welcomeModal.classList.contains('show')) closeWelcomeModal();
+  });
+
+  try {
+    if (localStorage.getItem(WELCOME_STORAGE_KEY) !== '1') {
+      welcomeModal.classList.add('show');
+    }
+  } catch (_) {
+    welcomeModal.classList.add('show');
+  }
 
   // Bootstrap with generic public demo (zero personal data)
   loadLegsIntoStudio(parseGoogleTimelineJSON(buildIndiaDemoTimeline()), 'Demo: India 2026');

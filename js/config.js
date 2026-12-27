@@ -7,6 +7,13 @@
   'use strict';
   const TMS = (window.TMS = window.TMS || {});
 
+  const CREATOR = {
+    name: 'Om Pratap',
+    // Replace with your exact LinkedIn profile URL if different:
+    linkedinUrl: 'https://www.linkedin.com/in/om-pratap-s-70359134b/',
+    githubUrl: 'https://github.com/ompratapsingh-collab/Travel-Map-Studio'
+  };
+
   const REVEAL_START = 0.82;
 
   const PALETTES = {
@@ -321,6 +328,7 @@
   }
 
   TMS.config = {
+    CREATOR,
     REVEAL_START,
     PALETTES,
     MODE_COLORS,

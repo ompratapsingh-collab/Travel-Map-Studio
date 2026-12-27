@@ -30,6 +30,9 @@
           </div>
         </div>
         <div class="brand-actions">
+          <button id="aboutBtn" class="btn btn-icon" title="About &amp; Developer Info">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </button>
           <button id="saveProjectBtn" class="btn btn-icon" title="Save Project JSON">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           </button>
@@ -331,8 +334,8 @@
                 </select>
               </div>
               <div style="display:flex;align-items:flex-end;">
-                <div style="width:100%;font-size:10.5px;color:var(--text-secondary);background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.22);border-radius:9px;padding:7px 9px;line-height:1.3;">
-                  <strong style="color:#7dd3fc;">Hi-Res Tiles + 24 Mbps</strong><br />Broadcast quality MP4/WebM
+                <div class="export-info-badge">
+                  <strong>Hi-Res Tiles · 24 Mbps</strong><br />Broadcast quality MP4/WebM
                 </div>
               </div>
             </div>
@@ -380,9 +383,9 @@
           </div>
 
           <!-- Manual Pin Creator Panel -->
-          <div id="addPinPanel" class="card hidden" style="border-color:rgba(56,189,248,0.45);display:flex;flex-direction:column;gap:8px;">
+          <div id="addPinPanel" class="card add-pin-card hidden">
             <div class="sec-head" style="margin-bottom:0;">
-              <span style="font-size:11px;font-weight:600;color:#7dd3fc;">Click map preview to pick spot, or type below:</span>
+              <span class="add-pin-hint">Click map preview to pick spot, or type below:</span>
               <button id="closeAddPinBtn" type="button" class="btn btn-sm" style="padding:2px 7px;">&times;</button>
             </div>
             <input id="newPinName" type="text" list="cityDatalist" placeholder="City / Place name" />
@@ -473,7 +476,7 @@
         <button id="restartBtn" type="button" class="btn btn-icon" title="Restart (R)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
         </button>
-        <button id="playPauseBtn" type="button" class="btn btn-primary btn-icon" title="Play / Pause (Space)" style="width:34px;height:34px;border-radius:10px;">
+        <button id="playPauseBtn" type="button" class="btn btn-primary btn-icon" title="Play / Pause (Space)" style="width:32px;height:32px;border-radius:7px;">
           <svg id="pauseIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
           <svg id="playIcon" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
         </button>
@@ -492,6 +495,55 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Welcome / Developer Credit Modal -->
+  <div id="welcomeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-card welcome-card">
+      <div class="welcome-head">
+        <span class="welcome-eyebrow">TRAVEL MAP STUDIO · 9:16 REEL CREATOR</span>
+        <button id="closeWelcomeX" type="button" class="btn btn-icon btn-sm" aria-label="Close welcome dialog" style="width:26px;height:26px;">&times;</button>
+      </div>
+
+      <h2 id="welcomeTitle" class="welcome-title">Developed by Om Pratap</h2>
+      <p class="welcome-sub">
+        Contact me on LinkedIn for any suggestions, feedback, or feature ideas.
+      </p>
+
+      <div class="welcome-features">
+        <div class="wf-item">
+          <span class="wf-dot"></span>
+          <div><strong>100% Private &amp; Local</strong> — Your <code>Timeline.json</code> never leaves your browser.</div>
+        </div>
+        <div class="wf-item">
+          <span class="wf-dot"></span>
+          <div><strong>Auto GPS Cleanup</strong> — Filters out-and-back GPS spikes and stale endpoints automatically.</div>
+        </div>
+        <div class="wf-item">
+          <span class="wf-dot"></span>
+          <div><strong>1080p60 Video Export</strong> — Drop your timeline, style the map, and export ready for Reels &amp; Shorts.</div>
+        </div>
+      </div>
+
+      <div class="welcome-links">
+        <a id="welcomeLinkedinLink" href="https://www.linkedin.com/in/om-pratap-singh/" target="_blank" rel="noopener noreferrer" class="btn btn-accent-soft" style="flex:1;text-decoration:none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>Connect on LinkedIn</span>
+        </a>
+        <a id="welcomeGithubLink" href="https://github.com/ompratapsingh-collab/Travel-Map-Studio" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div class="welcome-footer">
+        <label class="welcome-skip">
+          <input id="dontShowWelcome" type="checkbox" class="row-checkbox" />
+          <span>Don't show on next visit</span>
+        </label>
+        <button id="startStudioBtn" type="button" class="btn btn-primary">Start Creating</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Export Progress Modal -->
   <div id="exportModal" class="modal-backdrop">

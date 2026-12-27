@@ -400,11 +400,11 @@
 
     if (state.hudStyle === 'editorial') {
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = '#e57a3c';
       ctx.font = `700 ${Math.round(13 * sf)}px JetBrains Mono, monospace`;
       if (subText) ctx.fillText(subText, 32 * sf, topY);
 
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#f4f4f5';
       ctx.shadowColor = 'rgba(0,0,0,0.6)';
       ctx.shadowBlur = 16 * sf;
       ctx.font = `800 ${Math.round(42 * sf)}px Space Grotesk, Inter, sans-serif`;
@@ -413,16 +413,16 @@
     } else {
       ctx.textAlign = 'center';
       if (subText) {
-        ctx.fillStyle = '#7dd3fc';
-        ctx.font = `700 ${Math.round(12.5 * sf)}px Inter, sans-serif`;
-        ctx.letterSpacing = `${2 * sf}px`;
+        ctx.fillStyle = '#d4d4d8';
+        ctx.font = `700 ${Math.round(12 * sf)}px Inter, sans-serif`;
+        ctx.letterSpacing = `${2.2 * sf}px`;
         ctx.fillText(subText, W / 2, topY);
         ctx.letterSpacing = '0px';
       }
 
       ctx.fillStyle = '#ffffff';
       ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-      ctx.shadowBlur = 18 * sf;
+      ctx.shadowBlur = 16 * sf;
       const titleSize = state.hudStyle === 'minimal' ? 30 : 34;
       ctx.font = `800 ${Math.round(titleSize * sf)}px Space Grotesk, Inter, sans-serif`;
       ctx.fillText(titleText, W / 2, topY + (subText ? 38 : 26) * sf);
@@ -444,9 +444,9 @@
       const py = topY + (state.hudStyle === 'editorial' ? 62 : 54) * sf;
 
       if (state.hudStyle !== 'minimal') {
-        ctx.fillStyle = 'rgba(10, 15, 28, 0.80)';
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-        ctx.lineWidth = 1.1 * sf;
+        ctx.fillStyle = 'rgba(14, 14, 16, 0.84)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.lineWidth = 1 * sf;
         drawRoundedRect(ctx, px, py, pw, ph, 999);
         ctx.fill();
         ctx.stroke();
@@ -484,12 +484,12 @@
 
       ctx.save();
       ctx.globalAlpha = cardEase;
-      ctx.fillStyle = 'rgba(8, 13, 24, 0.90)';
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
-      ctx.lineWidth = 1.5 * sf;
+      ctx.fillStyle = 'rgba(14, 14, 16, 0.90)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.lineWidth = 1.25 * sf;
       ctx.shadowColor = 'rgba(0,0,0,0.6)';
-      ctx.shadowBlur = 26 * sf;
-      drawRoundedRect(ctx, padX, cardY, cardW, cardH, 22 * sf);
+      ctx.shadowBlur = 24 * sf;
+      drawRoundedRect(ctx, padX, cardY, cardW, cardH, 18 * sf);
       ctx.fill();
       ctx.stroke();
       ctx.shadowBlur = 0;
@@ -499,7 +499,7 @@
       const spanText = `${MONTHS[dStart.getMonth()]} ${String(dStart.getDate()).padStart(2, '0')}  —  ${MONTHS[dEnd.getMonth()]} ${String(dEnd.getDate()).padStart(2, '0')}, ${dEnd.getFullYear()}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#7dd3fc';
+      ctx.fillStyle = '#f3a678';
       ctx.font = `700 ${Math.round(11.5 * sf)}px JetBrains Mono, monospace`;
       ctx.fillText(spanText, W / 2, cardY + 24 * sf);
 
@@ -513,9 +513,9 @@
       const totalKm = activeTrips.reduce((s, t) => s + t.distanceKm, 0);
       const citiesCount = state.destinations.filter((d) => d.enabled).length;
       const cols = [
-        { val: formatDist(totalKm, 0), lbl: 'TOTAL DISTANCE', color: '#38bdf8' },
-        { val: String(activeTrips.length), lbl: 'ALL TRIPS', color: '#f472b6' },
-        { val: String(citiesCount), lbl: 'KEY PLACES', color: '#34d399' }
+        { val: formatDist(totalKm, 0), lbl: 'TOTAL DISTANCE', color: '#f4f4f5' },
+        { val: String(activeTrips.length), lbl: 'ALL TRIPS', color: '#f3a678' },
+        { val: String(citiesCount), lbl: 'KEY PLACES', color: '#d4d4d8' }
       ];
       const colW = cardW / 3;
       cols.forEach((col, i) => {
@@ -544,18 +544,18 @@
       const cardW = W - padX * 2;
       const cardY = bottomBase - cardH - 14 * sf;
 
-      ctx.fillStyle = 'rgba(8, 13, 24, 0.86)';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-      ctx.lineWidth = 1.25 * sf;
+      ctx.fillStyle = 'rgba(14, 14, 16, 0.88)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+      ctx.lineWidth = 1.15 * sf;
       ctx.shadowColor = 'rgba(0,0,0,0.48)';
-      ctx.shadowBlur = 20 * sf;
-      drawRoundedRect(ctx, padX, cardY, cardW, cardH, 20 * sf);
+      ctx.shadowBlur = 18 * sf;
+      drawRoundedRect(ctx, padX, cardY, cardW, cardH, 16 * sf);
       ctx.fill();
       ctx.stroke();
       ctx.shadowBlur = 0;
 
       const divX = padX + cardW * 0.46;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.13)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
       ctx.lineWidth = 1 * sf;
       ctx.beginPath();
       ctx.moveTo(divX, cardY + 16 * sf);
@@ -565,32 +565,32 @@
       // Left: Live Date Counter
       ctx.textBaseline = 'alphabetic';
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#7dd3fc';
+      ctx.fillStyle = '#a1a1aa';
       ctx.font = `700 ${Math.round(10.5 * sf)}px Inter, sans-serif`;
       ctx.fillText('DATE', padX + 20 * sf, cardY + 26 * sf);
 
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#f4f4f5';
       ctx.font = `700 ${Math.round(31 * sf)}px JetBrains Mono, monospace`;
       const dateMain = `${dayStr} ${monStr}`;
       ctx.fillText(dateMain, padX + 20 * sf, cardY + 62 * sf);
       const dateMainW = ctx.measureText(dateMain).width;
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#71717a';
       ctx.font = `600 ${Math.round(14.5 * sf)}px JetBrains Mono, monospace`;
       ctx.fillText(yrStr, padX + 26 * sf + dateMainW, cardY + 60 * sf);
 
       // Right: Live Total Distance Odometer
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#a1a1aa';
       ctx.font = `700 ${Math.round(10.5 * sf)}px Inter, sans-serif`;
       ctx.fillText('TOTAL DISTANCE', padX + cardW - 20 * sf, cardY + 26 * sf);
 
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = '#e57a3c';
       ctx.font = `700 ${Math.round(15 * sf)}px Space Grotesk, Inter, sans-serif`;
       ctx.fillText(unitLbl, padX + cardW - 20 * sf, cardY + 61 * sf);
       const unitW = ctx.measureText(unitLbl).width;
 
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#f4f4f5';
       ctx.font = `700 ${Math.round(33 * sf)}px JetBrains Mono, monospace`;
       ctx.fillText(distNum, padX + cardW - 28 * sf - unitW, cardY + 62 * sf);
 
@@ -606,13 +606,13 @@
         const isActiveM = m === activeMonthIdx;
         const isPastM = m < activeMonthIdx;
         if (isActiveM) {
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
-          drawRoundedRect(ctx, mx - 13 * sf, stripY - 10 * sf, 26 * sf, 20 * sf, 6 * sf);
+          ctx.fillStyle = 'rgba(229, 122, 60, 0.24)';
+          drawRoundedRect(ctx, mx - 13 * sf, stripY - 10 * sf, 26 * sf, 20 * sf, 5 * sf);
           ctx.fill();
-          ctx.fillStyle = '#38bdf8';
+          ctx.fillStyle = '#f3a678';
           ctx.font = `800 ${Math.round(10.5 * sf)}px JetBrains Mono, monospace`;
         } else {
-          ctx.fillStyle = isPastM ? 'rgba(241, 245, 249, 0.85)' : 'rgba(203, 213, 225, 0.48)';
+          ctx.fillStyle = isPastM ? 'rgba(244, 244, 245, 0.82)' : 'rgba(161, 161, 170, 0.42)';
           ctx.font = `600 ${Math.round(10.5 * sf)}px JetBrains Mono, monospace`;
         }
         ctx.fillText(MONTHS[m][0], mx, stripY);
@@ -623,36 +623,32 @@
       ctx.shadowBlur = 14 * sf;
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#7dd3fc';
+      ctx.fillStyle = '#f3a678';
       ctx.font = `700 ${Math.round(11 * sf)}px Inter, sans-serif`;
       ctx.fillText('DATE', padX, bottomBase - 62 * sf);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#f4f4f5';
       ctx.font = `700 ${Math.round(30 * sf)}px JetBrains Mono, monospace`;
       ctx.fillText(`${dayStr} ${monStr} ${yrStr}`, padX, bottomBase - 26 * sf);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#a1a1aa';
       ctx.font = `700 ${Math.round(11 * sf)}px Inter, sans-serif`;
       ctx.fillText('TOTAL DISTANCE', W - padX, bottomBase - 62 * sf);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#f4f4f5';
       ctx.font = `700 ${Math.round(32 * sf)}px JetBrains Mono, monospace`;
       ctx.fillText(`${distNum} ${unitLbl}`, W - padX, bottomBase - 26 * sf);
       ctx.shadowBlur = 0;
     }
 
-    // Bottom Gradient Progress Bar
+    // Bottom Crisp Progress Bar
     const barY = H - 40 * sf;
     const barW = W - padX * 2;
-    const barH = 4.5 * sf;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+    const barH = 4 * sf;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
     drawRoundedRect(ctx, padX, barY, barW, barH, 99);
     ctx.fill();
 
-    const fillGrad = ctx.createLinearGradient(padX, 0, padX + barW, 0);
-    fillGrad.addColorStop(0, '#38bdf8');
-    fillGrad.addColorStop(0.5, '#818cf8');
-    fillGrad.addColorStop(1, '#f472b6');
-    ctx.fillStyle = fillGrad;
+    ctx.fillStyle = '#e57a3c';
     drawRoundedRect(ctx, padX, barY, Math.max(barH, barW * clamp(state.progress, 0, 1)), barH, 99);
     ctx.fill();
 
