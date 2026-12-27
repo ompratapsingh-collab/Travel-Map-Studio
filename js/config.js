@@ -9,8 +9,7 @@
 
   const CREATOR = {
     name: 'Om Pratap',
-    // Replace with your exact LinkedIn profile URL if different:
-    linkedinUrl: 'https://www.linkedin.com/in/om-pratap-s-70359134b/',
+    linkedinUrl: 'https://www.linkedin.com/in/om-pratap-s-70359134b',
     githubUrl: 'https://github.com/ompratapsingh-collab/Travel-Map-Studio'
   };
 
